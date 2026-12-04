@@ -1,0 +1,153 @@
+[
+ {
+  "id": "kit_tablet",
+  "nombre": "Kit Tablet Vendix para mostrador",
+  "para": "Tu caja lista para cobrar",
+  "detalle": "Samsung Galaxy Tab A11 de 8.7\" (4 GB / 64 GB, Android 15) con Vendix instalado, funda uso rudo, hub USB-C para báscula y carga al mismo tiempo, y candado antirrobo con cable de acero.",
+  "negocios": [
+   "Todos"
+  ],
+  "precio": 5049
+ },
+ {
+  "id": "tablet",
+  "nombre": "Tablet Samsung Galaxy Tab A11",
+  "para": "Pantalla para la caja",
+  "detalle": "8.7 pulgadas, 4 GB / 64 GB, Android 15. Se entrega con Vendix instalado.",
+  "negocios": [
+   "Todos"
+  ],
+  "precio": 4019
+ },
+ {
+  "id": "funda_tablet",
+  "nombre": "Funda uso rudo para tablet",
+  "para": "Protege la tablet de golpes",
+  "detalle": "Para Galaxy Tab A11 / A9 de 8.7\". Con soporte, correa de mano y correa para el hombro.",
+  "negocios": [
+   "Todos"
+  ],
+  "precio": 409
+ },
+ {
+  "id": "hub_usb",
+  "nombre": "Hub USB-C con carga",
+  "para": "Báscula y cargador al mismo tiempo",
+  "detalle": "8 en 1: USB, carga PD de 100 W, HDMI, Ethernet y lector de tarjetas. Conecta la báscula sin dejar de cargar la tablet.",
+  "negocios": [
+   "Todos"
+  ],
+  "precio": 289
+ },
+ {
+  "id": "antirrobo",
+  "nombre": "Candado antirrobo para tablet",
+  "para": "Que nadie se lleve la tablet",
+  "detalle": "Ancla adhesiva K-Slot + cable de acero de 1 m con llave (2 llaves). Fija la tablet al mostrador.",
+  "negocios": [
+   "Todos"
+  ],
+  "precio": 349
+ },
+ {
+  "id": "lector",
+  "nombre": "Lector de código de barras inalámbrico",
+  "para": "Cobrar más rápido: escanea y listo",
+  "detalle": "Bluetooth, lee códigos 1D y 2D (QR). Lee los códigos de fábrica y los que crea Vendix.",
+  "negocios": [
+   "Todos"
+  ],
+  "precio": 1219
+ },
+ {
+  "id": "impresora_tickets",
+  "nombre": "Impresora de tickets Bluetooth 58 mm",
+  "para": "Ticket para el cliente",
+  "detalle": "Pequeña y sin tinta. Incluye 5 rollos de papel térmico de 58 mm y cable USB.",
+  "negocios": [
+   "Todos"
+  ],
+  "precio": 609
+ },
+ {
+  "id": "impresora_etiquetas",
+  "nombre": "Impresora de etiquetas Xprinter XP-365B",
+  "para": "Códigos de barras y precios para pegar",
+  "detalle": "Bluetooth + USB. Imprime etiquetas adhesivas con código de barras, precio y peso, directo desde Vendix.",
+  "negocios": [
+   "Abarrotes",
+   "Carnicería",
+   "Cremería",
+   "Dulcería",
+   "Ferretería",
+   "Papelería"
+  ],
+  "precio": 4499
+ },
+ {
+  "id": "cajon",
+  "nombre": "Cajón de dinero metálico",
+  "para": "Guardar el efectivo seguro",
+  "detalle": "Se conecta a la impresora de tickets y se abre al cobrar.",
+  "negocios": [
+   "Todos"
+  ],
+  "precio": 1279
+ },
+ {
+  "id": "bascula",
+  "nombre": "Báscula Rhino 20 kg con USB",
+  "para": "Pesar y cobrar sin escribir el peso",
+  "detalle": "Báscula para punto de venta de 20 kg que se conecta a Vendix por USB para leer el peso.",
+  "negocios": [
+   "Carnicería",
+   "Pollería",
+   "Recaudería",
+   "Cremería",
+   "Frutería",
+   "Semillas"
+  ],
+  "precio": 1689
+ },
+ {
+  "id": "boton_sos",
+  "nombre": "Botón de pánico SOS Bluetooth",
+  "para": "Pide ayuda sin que nadie lo note",
+  "detalle": "Control Bluetooth pequeño: con 3 toques Vendix avisa al teléfono del dueño y graba audio.",
+  "negocios": [
+   "Todos"
+  ],
+  "precio": 109
+ },
+ {
+  "id": "rollos_etiquetas",
+  "nombre": "Rollos de etiquetas adhesivas",
+  "para": "Para la impresora de etiquetas",
+  "detalle": "Medidas comunes: 50 × 30 mm y 58 × 40 mm. Térmicas, sin tinta.",
+  "negocios": [
+   "Todos"
+  ]
+ },
+ {
+  "id": "impresora_ropa",
+  "nombre": "Impresora de etiquetas para ropa",
+  "para": "Etiquetas colgantes para prendas",
+  "detalle": "Imprime el marbete de cartón con código, talla y precio.",
+  "negocios": [
+   "Tienda de ropa",
+   "Zapatería",
+   "Bisutería",
+   "Boutique"
+  ]
+ },
+ {
+  "id": "marbetes",
+  "nombre": "Marbetes y pistola etiquetadora",
+  "para": "Colgar la etiqueta sin dañar la prenda",
+  "detalle": "La plastiflecha une el marbete a la prenda por la costura o la etiqueta de la marca. No se pega a la tela.",
+  "negocios": [
+   "Tienda de ropa",
+   "Zapatería"
+  ]
+ }
+]

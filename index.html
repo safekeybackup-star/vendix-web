@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendix · Caja, inventario y control para tu negocio</title>
+<meta name="description" content="Vendix: punto de venta, inventario y control de empleados desde el celular. Más de 130 tipos de negocio con sus productos típicos listos para usar.">
+<meta property="og:title" content="Vendix · Tu negocio en el celular">
+<meta property="og:description" content="Caja, inventario y control de empleados. Más de 7,000 productos típicos con foto, listos para usar.">
+<style>
+  :root { --azul:#0B2A5B; --naranja:#FF7A00; --fondo:#F5F7FA; --gris:#5b6475; --borde:#e2e6ee; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system, Segoe UI, Roboto, Arial, sans-serif; background:var(--fondo); color:#1d2433; }
+  a { color:inherit; }
+  header { background:var(--azul); color:#fff; position:sticky; top:0; z-index:5; }
+  .barra { max-width:1100px; margin:0 auto; display:flex; align-items:center; gap:16px; padding:12px 16px; }
+  .marca { font-size:24px; font-weight:900; letter-spacing:1px; text-decoration:none; }
+  .marca b { color:var(--naranja); }
+  nav { margin-left:auto; display:flex; gap:6px; }
+  nav a { text-decoration:none; padding:8px 12px; border-radius:8px; font-weight:600; font-size:15px; }
+  nav a.activo, nav a:hover { background:rgba(255,255,255,.14); }
+  main { max-width:1100px; margin:0 auto; padding:16px; }
+  .hero { background:var(--azul); color:#fff; border-radius:16px; padding:28px 24px; margin-bottom:20px; }
+  .hero h1 { margin:0 0 8px; font-size:30px; line-height:1.15; }
+  .hero p { margin:0 0 16px; font-size:17px; opacity:.9; max-width:640px; }
+  .boton { display:inline-flex; align-items:center; gap:8px; background:var(--naranja); color:#fff; border:none; border-radius:999px; padding:12px 22px; font-size:16px; font-weight:700; text-decoration:none; cursor:pointer; }
+  .boton.sec { background:#fff; color:var(--azul); }
+  .botones { display:flex; gap:10px; flex-wrap:wrap; }
+  input.buscar { width:100%; padding:13px 16px; font-size:16px; border:1px solid var(--borde); border-radius:12px; margin:4px 0 16px; background:#fff; }
+  h2 { font-size:21px; margin:22px 0 10px; color:var(--azul); }
+  .giros { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px; }
+  .giro { background:#fff; border-radius:14px; overflow:hidden; text-decoration:none; border:1px solid var(--borde); display:block; }
+  .giro img, .giro .sinfoto { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:#eef1f6; }
+  .giro .txt { padding:9px 11px; }
+  .giro .n { font-weight:700; font-size:15px; }
+  .giro .c { font-size:13px; color:var(--gris); margin-top:2px; }
+  .productos { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
+  .prod { background:#fff; border-radius:12px; overflow:hidden; border:1px solid var(--borde); }
+  .prod img, .prod .sinfoto { width:100%; aspect-ratio:1; object-fit:cover; display:block; background:#eef1f6; }
+  .prod .txt { padding:8px 10px; font-size:14px; font-weight:600; }
+  .prod .cat { font-size:12px; color:var(--gris); font-weight:400; }
+  .cabeza { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
+  .cabeza h1 { margin:0; font-size:26px; color:var(--azul); flex:1; min-width:220px; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin:10px 0 14px; }
+  .chip { padding:6px 12px; border-radius:999px; border:1px solid var(--borde); background:#fff; cursor:pointer; font-size:14px; }
+  .chip.on { background:var(--azul); color:#fff; border-color:var(--azul); }
+  .aviso { background:#fff3e0; border-radius:12px; padding:14px 16px; margin:16px 0; }
+  .equipos { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; }
+  .equipo { background:#fff; border-radius:14px; border:1px solid var(--borde); overflow:hidden; display:flex; flex-direction:column; }
+  .equipo.resaltado { border:3px solid var(--naranja); }
+  .equipo img, .equipo .sinfoto { width:100%; aspect-ratio:4/3; object-fit:cover; background:#eef1f6; display:flex; align-items:center; justify-content:center; font-size:46px; }
+  .equipo .txt { padding:12px 14px; flex:1; }
+  .equipo .n { font-weight:800; font-size:17px; }
+  .equipo .p { color:var(--naranja); font-weight:700; margin:4px 0; }
+  .equipo .d { color:var(--gris); font-size:14px; }
+  .equipo .precio { font-size:24px; font-weight:900; color:var(--azul); margin-top:10px; }
+  .equipo .envio { font-size:13px; color:#1a8a3a; font-weight:700; }
+  .equipo .acciones { padding:0 14px 14px; }
+  footer { text-align:center; color:var(--gris); padding:30px 16px; font-size:14px; }
+  .volver { text-decoration:none; color:var(--azul); font-weight:700; display:inline-block; margin-bottom:10px; }
+  @media (max-width:560px) { .hero h1 { font-size:24px; } nav a { padding:8px 8px; font-size:14px; } .marca { font-size:20px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="barra">
+    <a class="marca" href="#inicio">VENDI<b>X</b></a>
+    <nav>
+      <a href="#inicio" id="nav-inicio">Negocios</a>
+      <a href="#tienda" id="nav-tienda">Tienda</a>
+    </nav>
+  </div>
+</header>
+<main id="app"><p>Cargando…</p></main>
+<footer>Vendix · Caja, inventario y control de empleados desde el celular</footer>
+<script>
+// ===== Configuración =====
+// Número de WhatsApp de Vendix (formato internacional, sin + ni espacios). Vacío = sin botón.
+const WHATSAPP = "523329425054";
+// =========================
+
+let CAT = null, URLS = {}, TIENDA = [];
+const app = document.getElementById("app");
+
+function esc(t) { return String(t).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+function foto(archivo) { return URLS[archivo.toLowerCase()] || ""; }
+function todosLosGiros() { return CAT.grupos.flatMap(g => g.giros.map(x => ({ ...x, grupo: g.nombre }))); }
+function portada(giro) { for (const p of giro.productos) { const u = foto(p.a); if (u) return u; } return ""; }
+function wa(texto) {
+  if (!WHATSAPP) return "";
+  return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
+}
+function compartir(texto) { return "https://wa.me/?text=" + encodeURIComponent(texto); }
+function img(url, alt, clase) {
+  return url
+    ? `<img loading="lazy" src="${esc(url)}" alt="" onerror="this.outerHTML='<div class=sinfoto></div>'">`
+    : `<div class="${clase || "sinfoto"}"></div>`;
+}
+function marcarNav(id) {
+  for (const a of document.querySelectorAll("nav a")) a.classList.toggle("activo", a.id === id);
+}
+function botonQuiero(extra) {
+  const u = wa("Hola Vendix, quiero información" + (extra ? " para mi " + extra : "") + ".");
+  return u ? `<a class="boton" href="${u}" target="_blank" rel="noopener">Quiero Vendix</a>` : "";
+}
+
+function vistaInicio(filtro) {
+  marcarNav("nav-inicio");
+  const q = (filtro || "").toLowerCase();
+  let html = `
+    <section class="hero">
+      <h1>Tu negocio completo en el celular</h1>
+      <p>Caja, inventario, empleados y contabilidad. Elige tu tipo de negocio y empieza con sus productos típicos ya listos, con foto.</p>
+      <div class="botones">${botonQuiero("")}<a class="boton sec" href="#tienda">Ver equipos</a></div>
+    </section>
+    <input class="buscar" id="buscar" placeholder="Busca tu tipo de negocio (taquería, farmacia, ferretería…)" value="${esc(filtro || "")}">`;
+  for (const g of CAT.grupos) {
+    const giros = g.giros.filter(x => !q || x.nombre.toLowerCase().includes(q));
+    if (!giros.length) continue;
+    html += `<h2>${esc(g.nombre)}</h2><div class="giros">`;
+    for (const x of giros) {
+      html += `<a class="giro" href="#giro/${esc(x.id)}">${img(portada(x), x.nombre)}
+        <div class="txt"><div class="n">${esc(x.nombre)}</div><div class="c">${x.productos.length} productos</div></div></a>`;
+    }
+    html += `</div>`;
+  }
+  app.innerHTML = html;
+  const b = document.getElementById("buscar");
+  b.oninput = () => { const v = b.value; vistaInicio(v); const nb = document.getElementById("buscar"); nb.focus(); nb.setSelectionRange(v.length, v.length); };
+}
+
+function vistaGiro(id, cat) {
+  marcarNav("nav-inicio");
+  const giro = todosLosGiros().find(x => x.id === id);
+  if (!giro) return vistaInicio();
+  const cats = [...new Set(giro.productos.map(p => p.c))];
+  const lista = giro.productos.filter(p => !cat || p.c === cat);
+  const link = location.href.split("#")[0] + "#giro/" + id;
+  let html = `<a class="volver" href="#inicio">← Todos los negocios</a>
+    <div class="cabeza"><h1>${esc(giro.nombre)}</h1>
+      <div class="botones">${botonQuiero(giro.nombre.toLowerCase())}
+      <a class="boton sec" href="${compartir("Mira Vendix para " + giro.nombre.toLowerCase() + ": " + link)}" target="_blank" rel="noopener">Compartir</a></div></div>
+    <p style="color:var(--gris);margin:0">${giro.productos.length} productos y servicios típicos, listos para usar en tu caja.</p>
+    <div class="chips"><span class="chip ${cat ? "" : "on"}" data-c="">Todo</span>
+      ${cats.map(c => `<span class="chip ${c === cat ? "on" : ""}" data-c="${esc(c)}">${esc(c)}</span>`).join("")}</div>
+    <div class="productos">`;
+  for (const p of lista) {
+    html += `<div class="prod">${img(foto(p.a), p.n)}<div class="txt">${esc(p.n)}<div class="cat">${esc(p.c)}</div></div></div>`;
+  }
+  html += `</div><div class="aviso">¿Tienes un negocio así? Con Vendix cargas estos productos en un toque, les pones tu precio y empiezas a vender. ${botonQuiero(giro.nombre.toLowerCase())}</div>`;
+  app.innerHTML = html;
+  for (const ch of document.querySelectorAll(".chip")) ch.onclick = () => vistaGiro(id, ch.dataset.c);
+  window.scrollTo(0, 0);
+}
+
+function vistaTienda(resaltar) {
+  marcarNav("nav-tienda");
+  let html = `<section class="hero"><h1>Tienda Vendix</h1>
+    <p>Equipos probados con Vendix: tablet lista para cobrar, lector de códigos, impresoras de tickets y etiquetas, báscula, cajón de dinero y más. Precios con envío incluido.</p></section>
+    <div class="equipos">`;
+  for (const e of TIENDA) {
+    const link = location.href.split("#")[0] + "#tienda/" + e.id;
+    const precio = e.precio ? "$" + Number(e.precio).toLocaleString("es-MX") : "";
+    const pedir = wa("Hola Vendix, me interesa: " + e.nombre + (precio ? " (" + precio + ")" : "") + ".");
+    html += `<div class="equipo ${e.id === resaltar ? "resaltado" : ""}" id="eq-${esc(e.id)}">
+      <img loading="lazy" src="tienda/${esc(e.id)}.jpg" alt="${esc(e.nombre)}" onerror="this.outerHTML='<div class=sinfoto>🛒</div>'">
+      <div class="txt"><div class="n">${esc(e.nombre)}</div><div class="p">${esc(e.para)}</div><div class="d">${esc(e.detalle)}</div>
+        ${precio ? `<div class="precio">${precio}</div><div class="envio">Envío incluido · Entrega de 3 a 7 días</div>` : `<div class="envio" style="color:var(--gris)">Pregunta el precio por WhatsApp</div>`}</div>
+      <div class="acciones botones">
+        ${pedir ? `<a class="boton" href="${pedir}" target="_blank" rel="noopener">Pedir</a>` : ""}
+        <a class="boton sec" href="${compartir(e.nombre + " en la Tienda Vendix: " + link)}" target="_blank" rel="noopener">Compartir</a>
+      </div></div>`;
+  }
+  html += `</div>`;
+  app.innerHTML = html;
+  if (resaltar) { const el = document.getElementById("eq-" + resaltar); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  else window.scrollTo(0, 0);
+}
+
+function ruta() {
+  const h = decodeURIComponent(location.hash.replace(/^#/, ""));
+  const [a, b] = h.split("/");
+  if (a === "giro" && b) return vistaGiro(b);
+  if (a === "tienda") return vistaTienda(b);
+  return vistaInicio();
+}
+
+async function iniciar() {
+  try {
+    const [c, u, t] = await Promise.all([
+      fetch("catalogo.json").then(r => r.json()),
+      fetch("urls.json").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+      fetch("tienda.json").then(r => r.json()).catch(() => []),
+    ]);
+    CAT = c; TIENDA = t;
+    for (const k in u) URLS[k.toLowerCase()] = u[k];
+    window.addEventListener("hashchange", ruta);
+    ruta();
+  } catch (e) {
+    app.innerHTML = "<p>No se pudo cargar el catálogo. Intenta de nuevo más tarde.</p>";
+  }
+}
+iniciar();
+</script>
+</body>
+</html>
