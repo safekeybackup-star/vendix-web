@@ -53,6 +53,8 @@
   .equipo .n { font-weight:800; font-size:17px; }
   .equipo .p { color:var(--naranja); font-weight:700; margin:4px 0; }
   .equipo .d { color:var(--gris); font-size:14px; }
+  .equipo .inc { margin:8px 0 0; padding-left:18px; font-size:14px; }
+  .equipo .inc li { margin:3px 0; }
   .equipo .precio { font-size:24px; font-weight:900; color:var(--azul); margin-top:10px; }
   .equipo .envio { font-size:13px; color:#1a8a3a; font-weight:700; }
   .equipo .acciones { padding:0 14px 14px; }
@@ -164,7 +166,7 @@ function vistaTienda(resaltar) {
     const pedir = wa("Hola Vendix, me interesa: " + e.nombre + (precio ? " (" + precio + ")" : "") + ".");
     html += `<div class="equipo ${e.id === resaltar ? "resaltado" : ""}" id="eq-${esc(e.id)}">
       <img loading="lazy" src="tienda/${esc(e.id)}.jpg" alt="${esc(e.nombre)}" onerror="this.outerHTML='<div class=sinfoto>🛒</div>'">
-      <div class="txt"><div class="n">${esc(e.nombre)}</div><div class="p">${esc(e.para)}</div><div class="d">${esc(e.detalle)}</div>
+      <div class="txt"><div class="n">${esc(e.nombre)}</div><div class="p">${esc(e.para)}</div><div class="d">${esc(e.detalle)}</div>${e.incluye ? `<div class="d" style="margin-top:8px;font-weight:700;color:#1d2433">Incluye:</div><ul class="inc">${e.incluye.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${precio ? `<div class="precio">${precio}</div><div class="envio">Envío incluido · Entrega de 3 a 7 días</div>` : `<div class="envio" style="color:var(--gris)">Pregunta el precio por WhatsApp</div>`}</div>
       <div class="acciones botones">
         ${pedir ? `<a class="boton" href="${pedir}" target="_blank" rel="noopener">Pedir</a>` : ""}

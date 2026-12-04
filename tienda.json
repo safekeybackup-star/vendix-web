@@ -3,11 +3,17 @@
   "id": "kit_tablet",
   "nombre": "Kit Tablet Vendix para mostrador",
   "para": "Tu caja lista para cobrar",
-  "detalle": "Samsung Galaxy Tab A11 de 8.7\" (4 GB / 64 GB, Android 15) con Vendix instalado, funda uso rudo, hub USB-C para báscula y carga al mismo tiempo, y candado antirrobo con cable de acero.",
+  "detalle": "Todo lo que necesitas para cobrar en tu mostrador, listo para usar.",
   "negocios": [
    "Todos"
   ],
-  "precio": 5049
+  "precio": 5049,
+  "incluye": [
+   "Tablet Samsung Galaxy Tab A11 de 8.7\" (4 GB / 64 GB, Android 15) con Vendix ya instalado",
+   "Funda uso rudo con soporte, correa de mano y correa para el hombro",
+   "Hub USB-C 8 en 1 con carga: conecta la báscula y carga la tablet al mismo tiempo",
+   "Candado antirrobo: ancla adhesiva + cable de acero de 1 m con llave (2 llaves)"
+  ]
  },
  {
   "id": "tablet",
@@ -85,6 +91,16 @@
   "precio": 4499
  },
  {
+  "id": "rollos_etiquetas",
+  "nombre": "Rollos de etiquetas adhesivas (5 rollos)",
+  "para": "Para la impresora de etiquetas",
+  "detalle": "5 rollos de 800 etiquetas térmicas de 50 × 30 mm cada uno. Sin tinta, listas para imprimir códigos y precios.",
+  "negocios": [
+   "Todos"
+  ],
+  "precio": 289
+ },
+ {
   "id": "cajon",
   "nombre": "Cajón de dinero metálico",
   "para": "Guardar el efectivo seguro",
@@ -118,36 +134,5 @@
    "Todos"
   ],
   "precio": 109
- },
- {
-  "id": "rollos_etiquetas",
-  "nombre": "Rollos de etiquetas adhesivas",
-  "para": "Para la impresora de etiquetas",
-  "detalle": "Medidas comunes: 50 × 30 mm y 58 × 40 mm. Térmicas, sin tinta.",
-  "negocios": [
-   "Todos"
-  ]
- },
- {
-  "id": "impresora_ropa",
-  "nombre": "Impresora de etiquetas para ropa",
-  "para": "Etiquetas colgantes para prendas",
-  "detalle": "Imprime el marbete de cartón con código, talla y precio.",
-  "negocios": [
-   "Tienda de ropa",
-   "Zapatería",
-   "Bisutería",
-   "Boutique"
-  ]
- },
- {
-  "id": "marbetes",
-  "nombre": "Marbetes y pistola etiquetadora",
-  "para": "Colgar la etiqueta sin dañar la prenda",
-  "detalle": "La plastiflecha une el marbete a la prenda por la costura o la etiqueta de la marca. No se pega a la tela.",
-  "negocios": [
-   "Tienda de ropa",
-   "Zapatería"
-  ]
  }
 ]
