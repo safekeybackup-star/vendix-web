@@ -1,21 +1,5 @@
 [
  {
-  "id": "kit_tablet",
-  "nombre": "Kit Tablet Vendix para mostrador",
-  "para": "Tu caja lista para cobrar",
-  "detalle": "Todo lo que necesitas para cobrar en tu mostrador, listo para usar.",
-  "negocios": [
-   "Todos"
-  ],
-  "precio": 5049,
-  "incluye": [
-   "Tablet Samsung Galaxy Tab A11 de 8.7\" (4 GB / 64 GB, Android 15) con Vendix ya instalado",
-   "Funda uso rudo con soporte, correa de mano y correa para el hombro",
-   "Hub USB-C 8 en 1 con carga: conecta la báscula y carga la tablet al mismo tiempo",
-   "Candado antirrobo: ancla adhesiva + cable de acero de 1 m con llave (2 llaves)"
-  ]
- },
- {
   "id": "tablet",
   "nombre": "Tablet Samsung Galaxy Tab A11",
   "para": "Pantalla para la caja",
@@ -23,7 +7,8 @@
   "negocios": [
    "Todos"
   ],
-  "precio": 4019
+  "precio": 4019,
+  "fotos": 2
  },
  {
   "id": "funda_tablet",
@@ -33,7 +18,8 @@
   "negocios": [
    "Todos"
   ],
-  "precio": 409
+  "precio": 409,
+  "fotos": 2
  },
  {
   "id": "hub_usb",
@@ -43,7 +29,8 @@
   "negocios": [
    "Todos"
   ],
-  "precio": 289
+  "precio": 289,
+  "fotos": 2
  },
  {
   "id": "antirrobo",
@@ -53,17 +40,19 @@
   "negocios": [
    "Todos"
   ],
-  "precio": 349
+  "precio": 349,
+  "fotos": 2
  },
  {
   "id": "lector",
-  "nombre": "Lector de código de barras inalámbrico",
+  "nombre": "Lector de código de barras NETUM E9 inalámbrico",
   "para": "Cobrar más rápido: escanea y listo",
   "detalle": "Bluetooth, lee códigos 1D y 2D (QR). Lee los códigos de fábrica y los que crea Vendix.",
   "negocios": [
    "Todos"
   ],
-  "precio": 1219
+  "precio": 1219,
+  "fotos": 4
  },
  {
   "id": "impresora_tickets",
@@ -73,7 +62,8 @@
   "negocios": [
    "Todos"
   ],
-  "precio": 609
+  "precio": 609,
+  "fotos": 4
  },
  {
   "id": "impresora_etiquetas",
@@ -88,7 +78,8 @@
    "Ferretería",
    "Papelería"
   ],
-  "precio": 4499
+  "precio": 4499,
+  "fotos": 4
  },
  {
   "id": "rollos_etiquetas",
@@ -98,7 +89,8 @@
   "negocios": [
    "Todos"
   ],
-  "precio": 289
+  "precio": 289,
+  "fotos": 4
  },
  {
   "id": "cajon",
@@ -108,13 +100,14 @@
   "negocios": [
    "Todos"
   ],
-  "precio": 1279
+  "precio": 1279,
+  "fotos": 3
  },
  {
   "id": "bascula",
-  "nombre": "Báscula Rhino 20 kg con USB",
+  "nombre": "Báscula Rhino BAR-6X 20 kg con USB",
   "para": "Pesar y cobrar sin escribir el peso",
-  "detalle": "Báscula para punto de venta de 20 kg que se conecta a Vendix por USB para leer el peso.",
+  "detalle": "Modelo probado con Vendix: se conecta por cable USB (con el hub) y Vendix lee el peso solo. Muchas básculas no se pueden conectar; esta sí.",
   "negocios": [
    "Carnicería",
    "Pollería",
@@ -123,7 +116,8 @@
    "Frutería",
    "Semillas"
   ],
-  "precio": 1689
+  "precio": 1689,
+  "fotos": 3
  },
  {
   "id": "boton_sos",
@@ -133,6 +127,7 @@
   "negocios": [
    "Todos"
   ],
-  "precio": 109
+  "precio": 109,
+  "fotos": 4
  }
 ]
