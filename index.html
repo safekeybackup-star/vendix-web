@@ -62,6 +62,7 @@
   .album .cuenta { position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,.6); color:#fff; font-size:12px; padding:2px 8px; border-radius:10px; }
   .equipo .inc { margin:8px 0 0; padding-left:18px; font-size:14px; }
   .equipo .inc li { margin:3px 0; }
+  .sello { display:inline-block; margin:0 0 6px; padding:3px 10px; border-radius:20px; background:#e7f6ec; color:#1a8a3a; font-size:12px; font-weight:800; }
   .equipo .precio { font-size:24px; font-weight:900; color:var(--azul); margin-top:10px; }
   .equipo .envio { font-size:13px; color:#1a8a3a; font-weight:700; }
   .equipo .acciones { padding:0 14px 14px; }
@@ -165,7 +166,7 @@ function vistaGiro(id, cat) {
 function vistaTienda(resaltar) {
   marcarNav("nav-tienda");
   let html = `<section class="hero"><h1>Tienda Vendix</h1>
-    <p>Equipos probados con Vendix: tablet lista para cobrar, lector de códigos, impresoras de tickets y etiquetas, báscula, cajón de dinero y más. Precios con envío incluido.</p></section>
+    <p><b>Todos nuestros equipos están probados, programados y configurados a la medida para funcionar con Vendix: llegan listos para usar.</b> Tablet, lector de códigos, impresoras de tickets y etiquetas, báscula, cajón de dinero y más. Precios con envío incluido.</p></section>
     <div class="equipos">`;
   for (const e of TIENDA) {
     const link = location.href.split("#")[0] + "#tienda/" + e.id;
@@ -173,7 +174,7 @@ function vistaTienda(resaltar) {
     const pedir = wa("Hola Vendix, me interesa: " + e.nombre + (precio ? " (" + precio + ")" : "") + ".");
     html += `<div class="equipo ${e.id === resaltar ? "resaltado" : ""}" id="eq-${esc(e.id)}">
       ${fotosEquipo(e)}
-      <div class="txt"><div class="n">${esc(e.nombre)}</div><div class="p">${esc(e.para)}</div><div class="d">${esc(e.detalle)}</div>${e.incluye ? `<div class="d" style="margin-top:8px;font-weight:700;color:#1d2433">Incluye:</div><ul class="inc">${e.incluye.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      <div class="txt"><div class="sello">✅ Probado y listo para Vendix</div><div class="n">${esc(e.nombre)}</div><div class="p">${esc(e.para)}</div><div class="d">${esc(e.detalle)}</div>${e.incluye ? `<div class="d" style="margin-top:8px;font-weight:700;color:#1d2433">Incluye:</div><ul class="inc">${e.incluye.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${precio ? `<div class="precio">${precio}</div><div class="envio">Envío incluido · Entrega de 3 a 7 días</div>` : `<div class="envio" style="color:var(--gris)">Pregunta el precio por WhatsApp</div>`}</div>
       <div class="acciones botones">
         ${pedir ? `<a class="boton" href="${pedir}" target="_blank" rel="noopener">Pedir</a>` : ""}
